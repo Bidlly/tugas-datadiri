@@ -1,0 +1,223 @@
+/* --- TEMA PIXEL ART (style.css) --- */
+
+/* Variabel Warna */
+:root {
+    --bg-color: #212529;
+    --card-bg: #f8f9fa;
+    --primary: #4361ee;
+    --accent: #f72585;
+    --shadow-color: #000;
+}
+
+body {
+    background-color: var(--bg-color);
+    /* Efek Grid Kertas Milimeter Background */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px; 
+    font-family: 'VT323', monospace; /* Font teks biasa */
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+/* Font Judul (Press Start 2P) */
+h1, h2, h3, .navbar-brand {
+    font-family: 'Press Start 2P', cursive;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+/* Override Bootstrap: Hapus sudut tumpul (radius) agar jadi kotak */
+.card, .btn, .form-control, .progress, .navbar {
+    border-radius: 0 !important; 
+    border: 2px solid #000;
+}
+
+/* Efek Bayangan Tajam (Hard Shadow) khas Pixel */
+.pixel-card {
+    background: var(--card-bg);
+    color: #000;
+    box-shadow: 6px 6px 0px var(--shadow-color);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.pixel-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px var(--accent);
+}
+
+/* Navbar Retro */
+.navbar {
+    background-color: #fff !important;
+    border-bottom: 4px solid #000;
+}
+.nav-link { color: #000 !important; font-weight: bold; }
+.nav-link:hover { text-decoration: underline; color: var(--primary) !important; }
+
+/* Tombol Retro */
+.btn-pixel {
+    background-color: var(--primary);
+    color: white;
+    border: 2px solid #000;
+    box-shadow: 4px 4px 0px #000;
+    font-family: 'Press Start 2P';
+    font-size: 0.7rem;
+    padding: 15px 20px;
+}
+.btn-pixel:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #000;
+    color: #fff;
+    cursor: pointer; /* Agar kursor berubah jadi tangan */
+}
+.btn-pixel:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/* Gambar Profil Pixel */
+.pixel-img {
+    image-rendering: pixelated; /* Mencegah gambar blur */
+    width: 160px;
+    height: 160px;
+    border: 4px solid #fff;
+    box-shadow: 6px 6px 0px var(--accent);
+}
+
+/* Progress Bar (HP Bar Style) */
+.progress {
+    height: 25px;
+    background-color: #ccc;
+    border: 2px solid #000;
+}
+.progress-bar {
+    background-color: var(--accent); /* Warna Pink Neon */
+    animation: flicker 2s infinite;
+}
+
+/* Cursor kedip-kedip untuk efek ketikan */
+.cursor::after {
+    content: '█';
+    animation: blink 1s infinite;
+    margin-left: 2px;
+}
+
+/* Animasi kedip */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+
+/* --- PRINT STYLE (Agar hemat tinta saat diprint) --- */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        background-image: none !important;
+    }
+    .navbar, .btn-pixel, #quests, footer {
+        display: none !important; /* Sembunyikan tombol & menu saat diprint */
+    }
+    .pixel-card {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+    /* Ganti warna text progress bar biar terbaca di kertas */
+    .progress-bar {
+        background-color: #999 !important; 
+        color: black !important;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* --- EFEK BIG BANG (ANIMASI MASUK) --- */
+/* Ini adalah kebalikan dari efek Blackhole */
+
+@keyframes bigbang {
+    0% {
+        transform: scale(0) rotate(-720deg); /* Mulai dari ukuran 0 dan berputar kencang */
+        opacity: 0;
+        filter: blur(50px); /* Sangat buram di awal */
+    }
+    60% {
+        transform: scale(1.1); /* Sedikit membesar melebihi normal (efek membal) */
+        filter: blur(0px);
+    }
+    100% {
+        transform: scale(1) rotate(0deg); /* Kembali ke ukuran normal */
+        opacity: 1;
+    }
+}
+
+.enter-animation {
+    /* Jalankan animasi selama 1.5 detik saat halaman dibuka */
+    animation: bigbang 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transform-origin: center top; /* Titik pusat ledakan */
+    overflow-x: hidden; /* Mencegah scrollbar muncul saat berputar */
+}
+
+/* --- MOBILE CONTROLS (VIRTUAL GAMEPAD) --- */
+#mobile-controls {
+    display: none; /* Default sembunyi di Laptop */
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    padding: 0 20px;
+    pointer-events: none; /* Agar area kosong bisa ditembus klik */
+}
+
+/* Tampilkan HANYA jika layar kecil (HP) */
+@media (max-width: 768px) {
+    #mobile-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+}
+
+.d-pad, .action-btn {
+    pointer-events: auto; /* Tombol bisa diklik */
+}
+
+/* Desain D-PAD (Arah) */
+.d-pad {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+.d-btn {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    backdrop-filter: blur(5px);
+}
+.d-btn:active { background: rgba(0, 255, 0, 0.5); } /* Efek tekan hijau */
+
+.d-btn.up { top: 0; left: 40px; }
+.d-btn.down { bottom: 0; left: 40px; }
+.d-btn.left { top: 40px; left: 0; }
+.d-btn.right { top: 40px; right: 0; }
+
+/* Desain Tombol A B */
+.a-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-weight: bold;
+    font-family: 'Press Start 2P', cursive;
+    margin-left: 10px;
+    backdrop-filter: blur(5px);
+}
+.a-btn:active { background: rgba(255, 0, 0, 0.8); }
+
+.b-key { margin-bottom: -20px; } /* Posisi miring */
+.a-key { margin-bottom: 20px; }

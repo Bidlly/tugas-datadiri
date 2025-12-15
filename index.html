@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link rel="icon" href="https://i1.sndcdn.com/artworks-xyCbqWLCOCdDgiXI-ILRHgA-t500x500.jpg" type="image/svg+xml">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-black" href="#">PLAYER 1</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#stats">STATS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">SKILLS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quests">QUEST</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="container mt-5 text-center">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <img src="https://i1.sndcdn.com/artworks-xyCbqWLCOCdDgiXI-ILRHgA-t500x500.jpg" alt="Avatar" id="pixel-avatar" class="pixel-img mb-4">
+                
+                <div class="pixel-card p-4 text-start">
+                    <h5 class="text-muted mb-0">CHARACTER SELECT:</h5>
+                    <h1 class="display-6 fw-bold text-primary mt-2" id="char-name">LOADING...</h1>
+                    <hr style="border: 2px solid black; opacity: 1;">
+                    <p class="fs-4">CLASS: <span class="badge bg-warning text-dark rounded-0 border border-dark" id="char-job">...</span></p>
+                    
+                    <div class="bg-dark text-success p-3 border border-dark">
+                        <span id="typewriter-text"></span><span class="cursor"></span>
+                    </div>
+
+                    <div class="mt-4 text-center">
+                        <a href="#quests" class="btn btn-pixel">START GAME</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container my-5">
+        <div class="row">
+            
+            <div class="col-md-6 mb-4" id="stats">
+                <div class="pixel-card p-4 h-100">
+                    <h3 class="mb-4 text-danger">> PLAYER STATS</h3>
+                    <ul class="list-unstyled fs-4">
+                        <li class="mb-2"><strong>LVL:</strong> 20 (Semester 5)</li>
+                        <li class="mb-2"><strong>GUILD:</strong> <span id="char-uni"></span></li>
+                        <li class="mb-2"><strong>HP:</strong> <span id="char-hp"></span></li>
+                        <li class="mb-2"><strong>EMAIL:</strong> <span id="char-email"></span></li>
+                        <li class="mb-2"><strong>LOC:</strong> Amphoreus</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4" id="skills">
+                <div class="pixel-card p-4 h-100">
+                    <h3 class="mb-4 text-primary">> ABILITIES</h3>
+                    <ul class="list-unstyled fs-4">
+                        <li class="mb-2"><strong>STRIDE TO DELIVERANCE</strong></li>
+                        <li class="mb-2"><strong>LET THERE BE LIGHT</strong></li>
+                        <li class="mb-2"><strong>CREATION: BLOODTHORN FERRY</strong></li>
+                        <li class="mb-2"><strong>CALAMITY: SOULSCORCH EDICT</strong></li>
+                        <li class="mb-2"><strong>FOUNDATION: STARDEATH VERDICT</strong></li>
+                    </ul>
+                    <div id="skills-container">
+                        </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-4" id="quests">
+            <div class="col-md-12">
+                <div class="pixel-card p-5 border-top-4">
+                    <h3 class="text-center mb-4">> KIRIM MISI BARU</h3>
+                    <form id="pixelForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>PLAYER NAME</label>
+                                <input type="text" class="form-control bg-light" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>HADIAH (EMAIL)</label>
+                                <input type="email" class="form-control bg-light" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label>DESKRIPSI MISI</label>
+                            <textarea class="form-control bg-light" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-pixel w-100">KIRIM MISI</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-controls">
+    <div class="d-pad">
+        <button class="d-btn up" data-key="38">▲</button>
+        <button class="d-btn left" data-key="37">◀</button>
+        <button class="d-btn right" data-key="39">▶</button>
+        <button class="d-btn down" data-key="40">▼</button>
+    </div>
+    <div class="action-btn">
+        <button class="a-btn b-key" data-key="66">B</button>
+        <button class="a-btn a-key" data-key="65">A</button>
+    </div>
+    </div>
+
+    <footer class="text-center py-4 text-white">
+        <p class="mb-0 fs-6" style="font-family: 'Press Start 2P'">GAME OVER <br> &copy; <span id="footer-year"></span> INSERT COIN TO CONTINUE</p>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    
+    <script src="js/jquery.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
